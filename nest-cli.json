@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "apps/api-gateway/src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "webpack": true,
+    "tsConfigPath": "apps/api-gateway/tsconfig.app.json"
+  },
+  "monorepo": true,
+  "root": "apps/url-shortener",
+  "projects": {
+    "url-shortener": {
+      "type": "application",
+      "root": "apps/url-shortener",
+      "entryFile": "main",
+      "sourceRoot": "apps/url-shortener/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/url-shortener/tsconfig.app.json"
+      }
+    },
+    "url-redirect": {
+      "type": "application",
+      "root": "apps/url-redirect",
+      "entryFile": "main",
+      "sourceRoot": "apps/url-redirect/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/url-redirect/tsconfig.app.json"
+      }
+    },
+    "analytics": {
+      "type": "application",
+      "root": "apps/analytics",
+      "entryFile": "main",
+      "sourceRoot": "apps/analytics/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/analytics/tsconfig.app.json"
+      }
+    },
+    "api-gateway": {
+      "type": "application",
+      "root": "apps/api-gateway",
+      "entryFile": "main",
+      "sourceRoot": "apps/api-gateway/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/api-gateway/tsconfig.app.json"
+      }
+    }
+  }
+}
