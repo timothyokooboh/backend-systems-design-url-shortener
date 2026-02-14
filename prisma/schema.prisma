@@ -1,0 +1,30 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Url {
+  shortUrl String  @id
+  longUrl String
+  createdAt DateTime @default(now())
+  analytics  Analytics?
+}
+
+model Analytics {
+  id Int @default(autoincrement()) @id
+  shortUrl String @unique
+  clickCount Int @default(0)
+  lastAccessed DateTime
+  url          Url      @relation(fields: [shortUrl], references: [shortUrl], onDelete: Cascade)
+}
